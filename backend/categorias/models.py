@@ -8,6 +8,14 @@ class Categorias(models.Model):
     nome = models.CharField(max_length=100)
     tipo = models.CharField(max_length=10, choices=TIPO_CHOICES)
 
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['nome', 'tipo'],
+                name='categoria_nome_tipo_unicos',
+            ),
+        ]
+
     def __str__(self):
         return f"{self.nome} ({self.tipo})"
     
